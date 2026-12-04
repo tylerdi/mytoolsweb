@@ -1,6 +1,10 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { corner, spot } from '../src/puzzles.mjs';
 import { rainMain } from '../src/rain-page.mjs';
+import { otterMain } from '../src/otter-page.mjs';
+import { stages as otterStages } from '../public/assets/otter-engine.mjs';
+
+const interactivePages = { 'rain/index.html': 'rain', 'otter/index.html': 'otter' };
 
 const publicDir = new URL('../public/', import.meta.url);
 const siteOrigin = 'https://tylerzhang.xyz';
@@ -16,11 +20,21 @@ const games = {
   spot: { name: '一眼穿帮', kind: '线索推理', puzzles: spot },
   corner: { name: '这是什么的一角', kind: '看图猜物', puzzles: corner },
 };
+const gameNavigation = [
+  { label: '海獭打捞队', href: 'otter/', page: 'otter/index.html' },
+  ...Object.entries(games).map(([key, game]) => ({ label: game.name, href: key + '.html', page: key + '.html', section: key })),
+  { label: '给云拧干', href: 'rain/', page: 'rain/index.html' },
+];
 const puzzleUrl = (base, game, puzzle) => base + 'play/' + game + '-' + puzzle.id + '.html';
 const catalogUrl = (base, game) => base + game + '.html';
 const progressId = (game, puzzle) => `${game}-${puzzle.id}${puzzle.revision ? '-r' + puzzle.revision : ''}`;
 
 function page({ name, title, description, main, base = './', active = '', bodyClass = '' }) {
+  const navigation = gameNavigation.map((game) => {
+    const current = name === game.page ? ' aria-current="page"' : game.section === active ? ' aria-current="location"' : '';
+    return `        <a${current} href="${base}${game.href}">${game.label}</a>`;
+  }).join('\n');
+
   return `<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -33,14 +47,14 @@ function page({ name, title, description, main, base = './', active = '', bodyCl
 ${name === 'index.html' ? '  <meta name="google-adsense-account" content="ca-pub-6426056111301969">\n' : ''}  <link rel="icon" href="${base}assets/icon.png" type="image/png">
   <link rel="stylesheet" href="${base}assets/site.css">
   <script defer src="${base}assets/play.js"></script>
-${name === 'rain/index.html' ? `  <link rel="stylesheet" href="${base}assets/rain.css">\n  <script type="module" src="${base}assets/rain.mjs"></script>\n` : ''}</head>
+${interactivePages[name] ? `  <link rel="stylesheet" href="${base}assets/${interactivePages[name]}.css">\n  <script type="module" src="${base}assets/${interactivePages[name]}.mjs"></script>\n` : ''}</head>
 <body class="${bodyClass}">
   <a class="skip" href="#main">跳到正文</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="${base}index.html"><span class="brand-mark" aria-hidden="true">✦</span> 三分钟谜题社</a>
       <nav aria-label="游戏导航">
-${name === 'rain/index.html' || name === 'index.html' ? `        <a ${name === 'rain/index.html' ? 'aria-current="page" ' : ''}href="${base}rain/">给云拧干</a>\n` : ''}        ${Object.entries(games).map(([key, game]) => `<a ${active === key ? 'aria-current="true"' : ''} href="${catalogUrl(base, key)}">${game.name}</a>`).join('')}
+${navigation}
       </nav>
     </div>
   </header>
@@ -66,16 +80,16 @@ function card(game, className, mark, headline, description) {
 
 await mkdir(new URL('play/', publicDir), { recursive: true });
 await writePage('index.html', {
-  title: '三分钟谜题社 · 两款短谜题',
-  description: `玩一局原创短谜题。读三条记录找矛盾，或者看一张静物插画的局部猜物品。共 ${spot.length + corner.length} 题。`,
+  title: '三分钟谜题社 · 原创短游戏',
+  description: `和海獭用三消打捞宝箱，也可以在 ${spot.length + corner.length} 道原创短题里找破绽、看图猜物。`,
   bodyClass: 'home',
   main: `
   <section class="hero" aria-labelledby="headline">
     <div>
-      <p class="eyebrow">两种玩法 · ${spot.length + corner.length} 道原创短题</p>
+      <p class="eyebrow">三消 · 观察推理</p>
       <h1 id="headline">这题，<br><em>你看出来了吗？</em></h1>
-      <p class="hero-description">在三条记录里发现破绽，或从一小块图里猜出桌上是什么。每题一分钟左右。</p>
-      <div class="actions"><a class="button primary" href="${puzzleUrl('./', 'spot', spot[0])}">玩第一题 <span aria-hidden="true">↗</span></a><a class="plain-link" href="#games">挑个玩法 <span aria-hidden="true">↓</span></a></div>
+      <p class="hero-description">帮海獭用三消打捞沉船宝箱，或选一道短谜题，练练眼力。</p>
+      <div class="actions"><a class="button primary" href="./otter/">玩海獭打捞队 <span aria-hidden="true">↗</span></a><a class="plain-link" href="#games">挑个玩法 <span aria-hidden="true">↓</span></a></div>
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="art-grid"></div>
@@ -89,14 +103,24 @@ await writePage('index.html', {
     </div>
   </section>
   <section class="games" id="games" aria-labelledby="games-title">
-    <div class="section-heading"><h2 id="games-title">挑一个，马上玩</h2><p>可从任意一题开始</p></div>
+    <div class="section-heading"><h2 id="games-title">挑一个，马上玩</h2></div>
     <div class="cards">
-      <article class="game-card blue"><div class="card-top"><span>一屏互动</span><span class="card-mark" aria-hidden="true">☁</span></div><h3>给云拧干</h3><p>按住一朵云，给地上的小芽下一场雨。</p><a class="button" href="./rain/">去下一场雨 <span aria-hidden="true">↗</span></a></article>
+      <article class="game-card otter-card"><div class="card-top"><span>三消打捞 · ${otterStages.length} 关</span><span class="card-mark" aria-hidden="true">≈</span></div><h3>海獭打捞队</h3><p>交换贝壳制造连消，破开冰层，把宝箱一路送到打捞口。</p><a class="button" href="./otter/">开始打捞 <span aria-hidden="true">↗</span></a></article>
       ${card('spot', 'blue', '≠', '一眼穿帮', '看三条记录，找出唯一一条与事实对不上的。')}
       ${card('corner', 'orange', '◩', '这是什么的一角', '先看局部，猜不出就多看一点，最后揭晓全图。')}
+      <article class="game-card blue"><div class="card-top"><span>一屏互动</span><span class="card-mark" aria-hidden="true">☁</span></div><h3>给云拧干</h3><p>按住一朵云，给地上的小芽下一场雨。</p><a class="button" href="./rain/">去下一场雨 <span aria-hidden="true">↗</span></a></article>
     </div>
   </section>
   `,
+});
+
+await mkdir(new URL('otter/', publicDir), { recursive: true });
+await writePage('otter/index.html', {
+  base: '../',
+  bodyClass: 'otter-body',
+  title: '海獭打捞队 · 三分钟谜题社',
+  description: `交换贝壳凑三消，破冰、引导横流，把宝箱送到打捞口。共 ${otterStages.length} 个手工关卡。`,
+  main: otterMain,
 });
 
 await mkdir(new URL('rain/', publicDir), { recursive: true });
@@ -116,7 +140,7 @@ await writePage('about.html', {
     <a class="plain-link" href="./index.html">← 返回首页</a>
     <h1>关于三分钟谜题社</h1>
     <section><h2>题目怎么做</h2><p>「一眼穿帮」的题面是为本站写的虚构小故事。每题给出判断依据和答案解析。「这是什么的一角」使用本站绘制的数字静物插画，两级局部都从同一张完整图裁切。</p></section>
-    <section><h2>本机进度</h2><p>本站把已完成的题号和答案选项保存在当前浏览器，用于恢复进度。页面无需注册，作答记录只保存在本机。清理浏览器中该站点的数据可重置进度。分享链接只包含题目地址。</p></section>
+    <section><h2>本机进度</h2><p>本站把已完成的题号、答案选项、游戏最佳成绩和海獭打捞队的闯关进度保存在当前浏览器。页面无需注册，游玩记录只保存在本机。清理浏览器中该站点的数据可重置进度。分享链接只包含题目地址。</p></section>
   </article>`,
 });
 

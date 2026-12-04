@@ -62,8 +62,6 @@
 .rain-reading .rain-note { margin-top: 16px; font-size: .8rem; }
 .rain-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 650px) {
-  .rain-body .header-inner { align-items: center; }
-  .rain-body .site-header nav { gap: 5px 10px; }
   .rain-page { margin-top: 22px; }
   .rain-intro p { font-size: .89rem; }
   .rain-swatch { display: none; }

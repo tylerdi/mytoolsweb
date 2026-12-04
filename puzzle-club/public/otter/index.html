@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>海獭打捞队 · 三分钟谜题社</title>
+  <meta name="description" content="交换贝壳凑三消，破冰、引导横流，把宝箱送到打捞口。共 6 个手工关卡。">
+  <meta name="theme-color" content="#f5f2e9">
+  <link rel="canonical" href="https://tylerzhang.xyz/otter/">
+  <link rel="icon" href="../assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="../assets/play.js"></script>
+  <link rel="stylesheet" href="../assets/otter.css">
+  <script type="module" src="../assets/otter.mjs"></script>
+</head>
+<body class="otter-body">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">✦</span> 三分钟谜题社</a>
+      <nav aria-label="游戏导航">
+        <a aria-current="page" href="../otter/">海獭打捞队</a>
+        <a href="../spot.html">一眼穿帮</a>
+        <a href="../corner.html">这是什么的一角</a>
+        <a href="../rain/">给云拧干</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+  <section class="otter-heading">
+    <div class="otter-heading-copy">
+      <h1>海獭打捞队</h1>
+      <p>交换相邻棋子凑三消，把宝箱送到底部的打捞口。</p>
+    </div>
+    <div class="otter-portrait" aria-hidden="true">
+      <div class="otter-waterline"></div>
+      <div class="otter-animal"><i></i><i></i><b></b></div>
+      <span class="otter-paw left"></span><span class="otter-paw right"></span>
+    </div>
+  </section>
+  <noscript><p>启用 JavaScript 后即可交换贝壳。下方可查看规则。</p></noscript>
+  <div class="otter-layout" data-otter hidden>
+    <section class="otter-game" aria-labelledby="otter-stage">
+      <div class="otter-game-head">
+        <div class="otter-stage">
+          <p data-stage-meta></p>
+          <h2 id="otter-stage" data-stage></h2>
+        </div>
+        <div class="otter-hud" aria-label="打捞状态">
+          <div><span>步数</span><b data-moves></b></div>
+          <div data-cargo-hud><span>宝箱</span><b data-cargo></b></div>
+          <div data-score-hud><span>分数</span><b data-score></b></div>
+        </div>
+      </div>
+      <div class="otter-water">
+        <div class="otter-board" data-board role="grid" aria-labelledby="otter-stage" aria-describedby="otter-how"></div>
+        <div class="otter-exits" data-exits aria-hidden="true"></div>
+        <canvas class="otter-splash" data-splash aria-hidden="true"></canvas>
+        <output class="otter-combo" data-combo aria-hidden="true" hidden></output>
+        <div class="otter-outcome" data-outcome hidden>
+          <div>
+            <h3 data-outcome-title></h3>
+            <p data-outcome-detail></p>
+            <button class="otter-primary" type="button" data-next></button>
+          </div>
+        </div>
+      </div>
+      <p id="otter-how" class="otter-tip" data-lesson></p>
+      <div class="otter-game-foot">
+        <p data-status role="status" aria-atomic="true"></p>
+        <div class="otter-controls">
+          <button type="button" data-hint>提示</button>
+          <button type="button" data-restart>重开</button>
+        </div>
+      </div>
+    </section>
+    <aside class="otter-missions" aria-labelledby="otter-missions">
+      <div class="otter-missions-head"><h2 id="otter-missions">闯关地图</h2><span data-progress></span></div>
+      <ol>
+        <li><button type="button" data-level="0" disabled><span class="otter-level-num">1</span><span>第一只宝箱</span><small></small></button></li><li><button type="button" data-level="1" disabled><span class="otter-level-num">2</span><span>沙底亮光</span><small></small></button></li><li><button type="button" data-level="2" disabled><span class="otter-level-num">3</span><span>碎冰水道</span><small></small></button></li><li><button type="button" data-level="3" disabled><span class="otter-level-num">4</span><span>横流礁湾</span><small></small></button></li><li><button type="button" data-level="4" disabled><span class="otter-level-num">5</span><span>双口沉船</span><small></small></button></li><li><button type="button" data-level="5" disabled><span class="otter-level-num">6</span><span>沉船最深处</span><small></small></button></li>
+      </ol>
+      <p class="otter-unlock">通关后解锁下一关，已通关的关卡可以重玩。</p>
+      <a href="#otter-rules">查看玩法 <span aria-hidden="true">↓</span></a>
+    </aside>
+  </div>
+  <article id="otter-rules" class="otter-rules">
+    <h2>怎么玩</h2>
+    <div>
+      <section><h3>交换 · 三消</h3><p>点两枚相邻棋子，也可以往邻格划。横排或竖排凑齐三个同款就会消除。棋子落下来还能接着连消，无效交换会自动弹回。</p></section>
+      <section><h3>下沉 · 打捞</h3><p>把箱子下方的棋子消掉，让它掉到蓝色打捞口。箱子也可以和旁边的棋子横向交换。打捞所有箱子就能过关。</p></section>
+      <section><h3>破冰 · 横流</h3><p>冻结的棋子可以参与三消，每消一次少一层冰。四连变出带波纹的横流水贝，和任意相邻棋子交换就能扫过一整行，还会把同排宝箱朝最近的打捞口推动一格。</p></section>
+    </div>
+  </article>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner"><a href="../index.html">三分钟谜题社</a><a href="../about.html">关于题目与隐私</a></div>
+  </footer>
+</body>
+</html>

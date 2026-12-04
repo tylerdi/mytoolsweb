@@ -35,8 +35,8 @@ h1, h2, h3, p, figure { margin: 0; }
 }
 .brand { display: inline-flex; flex-shrink: 0; align-items: center; gap: 9px; font-weight: 800; text-decoration: none; }
 .brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--blue); color: white; font-size: 1.15rem; }
-.site-header nav { display: flex; gap: clamp(12px, 3vw, 32px); justify-content: end; flex-wrap: wrap; }
-.site-header nav a { color: var(--muted); font-size: .89rem; text-decoration: none; }
+.site-header nav { display: flex; column-gap: clamp(12px, 3vw, 32px); justify-content: end; flex-wrap: wrap; }
+.site-header nav a { display: inline-flex; align-items: center; min-height: 36px; color: var(--muted); font-size: .89rem; text-decoration: none; white-space: nowrap; }
 .site-header nav a:hover, .site-header nav [aria-current] { color: var(--blue); text-decoration: underline; }
 .site-footer { margin-top: 64px; border-top: 1px solid var(--line); color: var(--muted); font-size: .83rem; }
 .footer-inner { min-height: 62px; }
@@ -214,6 +214,8 @@ form .actions { margin-top: 15px; }
 
 @media (max-width: 720px) {
   .wrap { width: calc(100% - 32px); }
+  .header-inner { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; padding-block: 10px 4px; }
+  .site-header nav { justify-content: flex-start; gap: 0 14px; }
   .hero { padding-top: 36px; grid-template-columns: 1fr; gap: 24px; padding-bottom: 30px; }
   .hero-art { aspect-ratio: 1.65; }
   .art-note { width: 38%; left: 17%; padding: 4%; }
@@ -223,11 +225,12 @@ form .actions { margin-top: 15px; }
 @media (max-width: 480px) {
   .brand { font-size: .9rem; gap: 5px; }
   .brand-mark { width: 27px; height: 27px; }
-  .header-inner { min-height: 60px; gap: 8px; }
-  .site-header nav { gap: 8px; }
+  .site-header nav { column-gap: 11px; }
   .site-header nav a { font-size: .73rem; }
   .cards { grid-template-columns: 1fr; gap: 10px; }
   .play-wrap, .about { margin-top: 21px; }
   .play-path { margin-bottom: 17px; }
   .evidence-list { grid-template-columns: 1fr; }
 }
+
+.game-card.otter-card { background: #eceac8; }
