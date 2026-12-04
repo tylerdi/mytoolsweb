@@ -1,0 +1,78 @@
+.rain-body {
+  --paper: #f3f1e8;
+  --ink: #22312c;
+  --muted: #526058;
+  --line: #d3d8c8;
+  --blue: #315e4e;
+  background: var(--paper);
+}
+.rain-page { width: min(100%, 942px); margin: 36px auto 0; }
+.rain-intro { margin-bottom: 19px; }
+.rain-intro h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: 1.1; letter-spacing: -.075em; }
+.rain-intro h1 span { color: #b66f48; }
+.rain-intro p { color: var(--muted); margin-top: 8px; }
+.rain-game { border: 1px solid #b8c7b5; border-radius: 21px; background: #fffdf6; overflow: hidden; }
+.rain-scene { position: relative; height: clamp(300px, min(48vw, 100svh - 305px), 490px); isolation: isolate; background: #bccfd0; overflow: hidden; }
+.rain-scene canvas { width: 100%; height: 100%; }
+.rain-scene-label {
+  position: absolute; top: 16px; left: 18px; font-size: .82rem; font-weight: 700;
+  padding: 4px 10px; border-radius: 100px; color: #2b473e; background: #fffcf1eb;
+}
+.rain-cloud { position: absolute; top: 8%; left: 50%; width: clamp(180px, 48%, 430px); height: 47%; padding: 0; transform: translateX(-50%); border: 0; border-radius: 38%; background: transparent; touch-action: none; user-select: none; cursor: grab; }
+.rain-cloud:active { cursor: grabbing; }
+.rain-cloud:disabled { cursor: default; }
+.rain-cloud-hint {
+  position: absolute; bottom: -7px; left: 50%; padding: 5px 12px; white-space: nowrap; transform: translateX(-50%);
+  color: #294639; background: #fffcf1; border: 1px solid #b9cbbd; border-radius: 99px; font-size: .82rem; font-weight: 740;
+}
+.rain-caption { position: absolute; bottom: 12px; left: 18px; max-width: calc(100% - 36px); width: fit-content; color: #faffef; background: #183c34ec; padding: 4px 9px; border-radius: 5px; font-size: .82rem; }
+.rain-bar { display: flex; gap: 9px; align-items: end; padding: 12px 17px; }
+.rain-water { flex: 1; min-width: 0; max-width: 310px; margin-right: auto; }
+.rain-water label { display: flex; justify-content: space-between; align-items: baseline; font-size: .84rem; font-weight: 740; gap: 4px; }
+.rain-water label span { color: var(--muted); font-size: .73rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rain-water progress { display: block; width: 100%; height: 8px; appearance: none; margin: 8px 0 8px; background: #e3e9dd; border: 0; border-radius: 10px; overflow: hidden; accent-color: #427b68; }
+.rain-water progress::-webkit-progress-bar { background: #e3e9dd; }
+.rain-water progress::-webkit-progress-value { background: #427b68; }
+.rain-water progress::-moz-progress-bar { background: #427b68; }
+.rain-control { background: #f7f7ed; min-height: 44px; padding: 7px 12px; color: var(--blue); border: 1px solid #adbfab; border-radius: 9px; font-size: .83rem; font-weight: 720; white-space: nowrap; }
+.rain-control:hover { background: #e6edde; }
+.rain-control[aria-pressed="true"], .rain-finish-actions button:first-child { background: #315e4e; color: #fffdf5; border-color: #315e4e; }
+.rain-control:disabled { opacity: .58; cursor: default; }
+.rain-finish { padding: 14px 17px; background: #edf2e2; border-top: 1px solid #cedac3; display: flex; gap: 10px 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.rain-finish p { font-size: .8rem; color: var(--muted); }
+.rain-finish-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.rain-journal, .rain-reading { margin-top: 32px; }
+.rain-section-heading { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.rain-section-heading p, .rain-note { color: var(--muted); font-size: .82rem; }
+.rain-places, .rain-letters { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; margin-top: 9px; }
+.rain-place { display: flex; align-items: center; text-align: left; gap: 9px; min-height: 60px; padding: 8px 11px; color: var(--ink); background: #faf8ef; border: 1px solid var(--line); border-radius: 11px; }
+.rain-place:hover { border-color: #729887; }
+.rain-place[aria-pressed="true"] { border-color: #51816b; background: #e6eee0; }
+.rain-place strong, .rain-place small { display: block; font-size: .88rem; }
+.rain-place small { font-size: .73rem; color: var(--muted); }
+.rain-swatch { flex: none; width: 30px; height: 30px; border-radius: 7px; background: #b0c9bd; }
+.rain-swatch-hill { background: linear-gradient(155deg,#c9dfdc 51%,#6b9c7c 52%); }
+.rain-swatch-roof { background: linear-gradient(155deg,#f5cfb7 51%,#9f767f 52%); }
+.rain-swatch-coast { background: linear-gradient(155deg,#c8dfec 51%,#4d8890 52%); }
+.rain-reading { border-top: 1px solid var(--line); padding-top: 23px; }
+.rain-reading h2, .rain-journal h2 { font-size: clamp(1.18rem, 3vw, 1.6rem); }
+.rain-letters { gap: 17px; margin: 10px 0 22px; }
+.rain-letters h3 { font-size: .98rem; }
+.rain-letters p, .rain-reading > p { font-size: .9rem; line-height: 1.75; margin-top: 6px; }
+.rain-reading .rain-note { margin-top: 16px; font-size: .8rem; }
+.rain-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 650px) {
+  .rain-body .header-inner { align-items: center; }
+  .rain-body .site-header nav { gap: 5px 10px; }
+  .rain-page { margin-top: 22px; }
+  .rain-intro p { font-size: .89rem; }
+  .rain-swatch { display: none; }
+  .rain-place { min-height: 54px; padding: 6px; }
+  .rain-place strong { font-size: .78rem; }
+  .rain-letters { grid-template-columns: 1fr; gap: 12px; }
+  .rain-caption { bottom: 8px; left: 8px; font-size: .74rem; }
+  .rain-scene-label { top: 9px; left: 9px; }
+  .rain-bar { padding: 8px; gap: 5px; }
+  .rain-water label { flex-wrap: wrap; gap: 0 5px; line-height: 1.2; }
+  .rain-control { padding-inline: 7px; font-size: .77rem; }
+}

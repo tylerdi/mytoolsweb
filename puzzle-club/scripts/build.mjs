@@ -1,10 +1,11 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { corner, spot } from '../src/puzzles.mjs';
+import { rainMain } from '../src/rain-page.mjs';
 
 const publicDir = new URL('../public/', import.meta.url);
 const siteOrigin = 'https://tylerzhang.xyz';
 const sitemapUrls = [];
-const canonicalPath = (name) => name === 'index.html' ? '/' : '/' + name.replace(/\.html$/, '');
+const canonicalPath = (name) => '/' + name.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
 const write = (name, value) => writeFile(new URL(name, publicDir), value, 'utf8');
 function writePage(name, options) {
   if (name !== '404.html') sitemapUrls.push(siteOrigin + canonicalPath(name));
@@ -32,14 +33,14 @@ function page({ name, title, description, main, base = './', active = '', bodyCl
 ${name === 'index.html' ? '  <meta name="google-adsense-account" content="ca-pub-6426056111301969">\n' : ''}  <link rel="icon" href="${base}assets/icon.png" type="image/png">
   <link rel="stylesheet" href="${base}assets/site.css">
   <script defer src="${base}assets/play.js"></script>
-</head>
+${name === 'rain/index.html' ? `  <link rel="stylesheet" href="${base}assets/rain.css">\n  <script type="module" src="${base}assets/rain.mjs"></script>\n` : ''}</head>
 <body class="${bodyClass}">
   <a class="skip" href="#main">跳到正文</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="${base}index.html"><span class="brand-mark" aria-hidden="true">✦</span> 三分钟谜题社</a>
       <nav aria-label="游戏导航">
-        ${Object.entries(games).map(([key, game]) => `<a ${active === key ? 'aria-current="true"' : ''} href="${catalogUrl(base, key)}">${game.name}</a>`).join('')}
+${name === 'rain/index.html' || name === 'index.html' ? `        <a ${name === 'rain/index.html' ? 'aria-current="page" ' : ''}href="${base}rain/">给云拧干</a>\n` : ''}        ${Object.entries(games).map(([key, game]) => `<a ${active === key ? 'aria-current="true"' : ''} href="${catalogUrl(base, key)}">${game.name}</a>`).join('')}
       </nav>
     </div>
   </header>
@@ -90,11 +91,21 @@ await writePage('index.html', {
   <section class="games" id="games" aria-labelledby="games-title">
     <div class="section-heading"><h2 id="games-title">挑一个，马上玩</h2><p>可从任意一题开始</p></div>
     <div class="cards">
+      <article class="game-card blue"><div class="card-top"><span>一屏互动</span><span class="card-mark" aria-hidden="true">☁</span></div><h3>给云拧干</h3><p>按住一朵云，给地上的小芽下一场雨。</p><a class="button" href="./rain/">去下一场雨 <span aria-hidden="true">↗</span></a></article>
       ${card('spot', 'blue', '≠', '一眼穿帮', '看三条记录，找出唯一一条与事实对不上的。')}
       ${card('corner', 'orange', '◩', '这是什么的一角', '先看局部，猜不出就多看一点，最后揭晓全图。')}
     </div>
   </section>
   `,
+});
+
+await mkdir(new URL('rain/', publicDir), { recursive: true });
+await writePage('rain/index.html', {
+  base: '../',
+  bodyClass: 'rain-body',
+  title: '给云拧干 · 三分钟谜题社',
+  description: '按住一朵云，给地上的小芽下一场雨。在山坡、屋顶和海边收集三张原创雨后花卡。',
+  main: rainMain,
 });
 
 await writePage('about.html', {
