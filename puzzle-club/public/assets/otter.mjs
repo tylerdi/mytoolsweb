@@ -1,5 +1,6 @@
 import { adjacent, cargoTotal, chest, color, current, hintFor, playMove, shells, stages, startStage } from './otter-engine.mjs';
 import { createWaterEffects } from './otter-effects.mjs';
+import { isUnlocked, nextUncleared, readScores, scoresKey } from './otter-progress.mjs';
 
 const root = document.querySelector('[data-otter]');
 const get = (name) => root.querySelector('[data-' + name + ']');
@@ -7,20 +8,9 @@ const board = get('board');
 const levelButtons = [...root.querySelectorAll('[data-level]')];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const water = createWaterEffects(get('splash'), reducedMotion);
-const scoresKey = 'puzzle-club:otter:v1';
 const checkpointKey = 'puzzle-club:otter:checkpoint:v1';
 const tutorial = [32, 33];
 const directions = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
-
-function readScores() {
-  try {
-    const stored = JSON.parse(localStorage.getItem(scoresKey));
-    return Object.fromEntries(stages.flatMap(({ id }) =>
-      Number.isSafeInteger(stored?.[id]) && stored[id] > 0 ? [[id, stored[id]]] : []));
-  } catch {
-    return {};
-  }
-}
 
 const scores = readScores();
 let state;
@@ -33,15 +23,6 @@ let focusIndex = 0;
 let cells = [];
 let pointer = null;
 let pressedNext = false;
-
-function nextUncleared() {
-  const index = stages.findIndex(({ id }) => !scores[id]);
-  return index < 0 ? stages.length : index;
-}
-
-function isUnlocked(index) {
-  return Boolean(scores[stages[index]?.id]) || index <= nextUncleared();
-}
 
 function readCheckpoint(stage) {
   try {
@@ -161,7 +142,7 @@ function updateHUD() {
   get('progress').textContent = Object.keys(scores).length + ' / ' + stages.length + ' 通关';
   levelButtons.forEach((button, index) => {
     const score = scores[stages[index].id];
-    const locked = !isUnlocked(index);
+    const locked = !isUnlocked(scores, index);
     button.disabled = locked;
     button.setAttribute('aria-current', levelIndex === index ? 'step' : 'false');
     button.querySelector('small').textContent = score ? score + ' 分' : locked ? '未解锁' : '';
@@ -175,12 +156,12 @@ function setBusy(value) {
 }
 
 function start(index, resume = false) {
-  if (!isUnlocked(index)) return;
+  if (!isUnlocked(scores, index)) return;
   generation++;
   water.reset();
   levelIndex = index;
   const stage = stages[index];
-  const checkpoint = resume && index === nextUncleared() ? readCheckpoint(stage) : null;
+  const checkpoint = resume && index === nextUncleared(scores) ? readCheckpoint(stage) : null;
   if (!resume) storeCheckpoint(stage);
   state = checkpoint ?? startStage(stage);
   selection = null;
@@ -283,14 +264,14 @@ async function animateMove(result, version) {
 
 function nextStage() {
   const following = levelIndex + 1;
-  if (following < stages.length && isUnlocked(following)) return following;
-  const unfinished = nextUncleared();
+  if (following < stages.length && isUnlocked(scores, following)) return following;
+  const unfinished = nextUncleared(scores);
   return unfinished < stages.length ? unfinished : null;
 }
 
 function showOutcome() {
   const victory = state.rescued === cargoTotal(state.stage);
-  const campaignComplete = nextUncleared() === stages.length;
+  const campaignComplete = nextUncleared(scores) === stages.length;
   const next = victory ? nextStage() : null;
   get('outcome-title').textContent = victory
     ? campaignComplete ? '全部 ' + stages.length + ' 关通关！' : '宝箱全部捞到了！'
@@ -327,7 +308,7 @@ async function trySwap(a, b) {
     scores[state.stage.id] = Math.max(scores[state.stage.id] ?? 0, result.state.score);
     try { localStorage.setItem(scoresKey, JSON.stringify(scores)); } catch { /* Keep the scores for this session. */ }
     storeCheckpoint(state.stage);
-  } else if (levelIndex === nextUncleared()) {
+  } else if (levelIndex === nextUncleared(scores)) {
     storeCheckpoint(state.stage, result.state.moves ? result.state : null);
   }
   await animateMove(result, version);
@@ -420,7 +401,7 @@ root.addEventListener('click', (event) => {
   if (!button) return;
   if (button.hasAttribute('data-level')) {
     const index = Number(button.dataset.level);
-    if (!isUnlocked(index) || index === levelIndex) return;
+    if (!isUnlocked(scores, index) || index === levelIndex) return;
     start(index, true);
     setFocus(focusIndex);
   } else if (button.hasAttribute('data-restart')) {
@@ -441,5 +422,9 @@ root.addEventListener('click', (event) => {
   }
 });
 
-start(Math.min(nextUncleared(), stages.length - 1), true);
+const journey = new URLSearchParams(location.search).get('level');
+const requestedStage = stages.findIndex(({ id }) => id === journey);
+const openingStage = isUnlocked(scores, requestedStage) ? requestedStage : Math.min(nextUncleared(scores), stages.length - 1);
+start(openingStage, true);
+if (journey && requestedStage !== openingStage) get('status').textContent = '这一关尚未解锁，已进入你可以继续的关卡。';
 root.hidden = false;

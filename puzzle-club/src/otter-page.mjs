@@ -54,11 +54,12 @@ export const otterMain = `
         ${stages.map((stage, index) => `<li><button type="button" data-level="${index}" disabled><span class="otter-level-num">${index + 1}</span><span>${stage.name}</span><small></small></button></li>`).join('')}
       </ol>
       <p class="otter-unlock">通关后解锁下一关，已通关的关卡可以重玩。</p>
-      <a href="#otter-rules">查看玩法 <span aria-hidden="true">↓</span></a>
+      <a href="#otter-rules">查看玩法 <span aria-hidden="true">↓</span></a> · <a href="../harbor/#lighthouse">灯塔攻略</a>
     </aside>
   </div>
   <article id="otter-rules" class="otter-rules">
     <h2>怎么玩</h2>
+    <p><a href="../harbor/">返回海獭港</a></p>
     <div>
       <section><h3>交换 · 三消</h3><p>点两枚相邻棋子，也可以往邻格划。横排或竖排凑齐三个同款就会消除。棋子落下来还能接着连消，无效交换会自动弹回。</p></section>
       <section><h3>下沉 · 打捞</h3><p>把箱子下方的棋子消掉，让它掉到蓝色打捞口。箱子也可以和旁边的棋子横向交换。打捞所有箱子就能过关。</p></section>

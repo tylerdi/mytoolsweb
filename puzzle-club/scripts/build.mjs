@@ -2,9 +2,10 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { corner, spot } from '../src/puzzles.mjs';
 import { rainMain } from '../src/rain-page.mjs';
 import { otterMain } from '../src/otter-page.mjs';
+import { harborMain } from '../src/harbor-page.mjs';
 import { stages as otterStages } from '../public/assets/otter-engine.mjs';
 
-const interactivePages = { 'rain/index.html': 'rain', 'otter/index.html': 'otter' };
+const interactivePages = { 'rain/index.html': 'rain', 'otter/index.html': 'otter', 'harbor/index.html': 'harbor' };
 
 const publicDir = new URL('../public/', import.meta.url);
 const siteOrigin = 'https://tylerzhang.xyz';
@@ -89,7 +90,7 @@ await writePage('index.html', {
       <p class="eyebrow">三消 · 观察推理</p>
       <h1 id="headline">这题，<br><em>你看出来了吗？</em></h1>
       <p class="hero-description">帮海獭用三消打捞沉船宝箱，或选一道短谜题，练练眼力。</p>
-      <div class="actions"><a class="button primary" href="./otter/">玩海獭打捞队 <span aria-hidden="true">↗</span></a><a class="plain-link" href="#games">挑个玩法 <span aria-hidden="true">↓</span></a></div>
+      <div class="actions"><a class="button primary" href="./otter/">玩海獭打捞队 <span aria-hidden="true">↗</span></a><a class="plain-link" href="./harbor/">逛海獭港 <span aria-hidden="true">↗</span></a></div>
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="art-grid"></div>
@@ -105,13 +106,22 @@ await writePage('index.html', {
   <section class="games" id="games" aria-labelledby="games-title">
     <div class="section-heading"><h2 id="games-title">挑一个，马上玩</h2></div>
     <div class="cards">
-      <article class="game-card otter-card"><div class="card-top"><span>三消打捞 · ${otterStages.length} 关</span><span class="card-mark" aria-hidden="true">≈</span></div><h3>海獭打捞队</h3><p>交换贝壳制造连消，破开冰层，把宝箱一路送到打捞口。</p><a class="button" href="./otter/">开始打捞 <span aria-hidden="true">↗</span></a></article>
+      <article class="game-card otter-card"><div class="card-top"><span>三消打捞 · ${otterStages.length} 关</span><span class="card-mark" aria-hidden="true">≈</span></div><h3>海獭打捞队</h3><p>交换贝壳制造连消，破开冰层，把宝箱一路送到打捞口。</p><a class="button" href="./otter/">开始打捞 <span aria-hidden="true">↗</span></a> <a class="button secondary" href="./harbor/">逛海獭港</a></article>
       ${card('spot', 'blue', '≠', '一眼穿帮', '看三条记录，找出唯一一条与事实对不上的。')}
       ${card('corner', 'orange', '◩', '这是什么的一角', '先看局部，猜不出就多看一点，最后揭晓全图。')}
       <article class="game-card blue"><div class="card-top"><span>一屏互动</span><span class="card-mark" aria-hidden="true">☁</span></div><h3>给云拧干</h3><p>按住一朵云，给地上的小芽下一场雨。</p><a class="button" href="./rain/">去下一场雨 <span aria-hidden="true">↗</span></a></article>
     </div>
   </section>
   `,
+});
+
+await mkdir(new URL('harbor/', publicDir), { recursive: true });
+await writePage('harbor/index.html', {
+  base: '../',
+  bodyClass: 'harbor-body',
+  title: '海獭港 · 三分钟谜题社',
+  description: '在 3D 海獭港看潮位送货，驾船打捞漂流货物，还能查看打捞纪录和六关三消攻略。',
+  main: harborMain,
 });
 
 await mkdir(new URL('otter/', publicDir), { recursive: true });
