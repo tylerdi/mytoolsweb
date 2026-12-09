@@ -10,6 +10,7 @@ export function mountCourier(port, onBegin) {
   const intro = port.querySelector('[data-harbor-intro]');
   const controls = port.querySelector('[data-harbor-controls]');
   const frame = port.querySelector('.harbor-map');
+  const viewport = port.querySelector('[data-harbor-view]');
   const panel = get('panel');
   const chart = get('chart').getContext('2d');
   const buttons = [...port.querySelectorAll('[data-courier-direction]')];
@@ -196,8 +197,8 @@ export function mountCourier(port, onBegin) {
       animation = 0;
       previous = 0;
       clearInputs();
-    } else if (started) request();
-  }).observe(get('overlay'));
+    } else request();
+  }).observe(viewport);
 
   for (const button of buttons) {
     const direction = button.dataset.courierDirection;
